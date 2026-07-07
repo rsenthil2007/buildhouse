@@ -1,0 +1,18 @@
+{
+  "grid_layout": {
+    "rows": 3,
+    "cols": 3,
+    "zones": {
+      "0,0": { "name": "North-West", "allowed_rooms": ["Guest Bedroom", "Bathroom", "Kitchen"], "sub_split": "horizontal" },
+      "0,1": { "name": "North", "allowed_rooms": ["Living Room", "Entrance"], "sub_split": "none" },
+      "0,2": { "name": "North-East", "allowed_rooms": ["Pooja Room", "Living Room"], "sub_split": "none" },
+      "1,0": { "name": "West", "allowed_rooms": ["Children Bedroom", "Dining", "Bathroom"], "sub_split": "vertical" },
+      "1,1": { "name": "Brahmasthan", "allowed_rooms": ["Courtyard", "Living Room"], "sub_split": "none" },
+      "1,2": { "name": "East", "allowed_rooms": ["Entrance", "Living Room"], "sub_split": "none" },
+      "2,0": { "name": "South-West", "allowed_rooms": ["Master Bedroom"], "sub_split": "none" },
+      "2,1": { "name": "South", "allowed_rooms": ["Master Bedroom", "Staircase", "Bathroom"], "sub_split": "vertical" },
+      "2,2": { "name": "South-East", "allowed_rooms": ["Kitchen"], "sub_split": "none" }
+    }
+  },
+  "room_priorities": ["Master Bedroom", "Kitchen", "Living Room", "Pooja Room", "Bathroom"]
+}

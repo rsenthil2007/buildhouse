@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vastu 2D Layout Engine</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h2>Vastu Engine Inputs</h2>
+            <form id="inputForm">
+                <div class="form-group">
+                    <label for="width">Plot Width (ft):</label>
+                    <input type="number" id="width" value="30" min="10" required>
+                </div>
+                <div class="form-group">
+                    <label for="length">Plot Length (ft):</label>
+                    <input type="number" id="length" value="40" min="10" required>
+                </div>
+                <div class="form-group">
+                    <label for="facing">Plot Facing Direction:</label>
+                    <select id="facing">
+                        <option value="East">East</option>
+                        <option value="West">West</option>
+                        <option value="North">North</option>
+                        <option value="South">South</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Include Rooms:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="Master Bedroom" checked> Master Bedroom</label>
+                        <label><input type="checkbox" value="Kitchen" checked> Kitchen</label>
+                        <label><input type="checkbox" value="Living Room" checked> Living Room</label>
+                        <label><input type="checkbox" value="Pooja Room" checked> Pooja Room</label>
+                        <label><input type="checkbox" value="Bathroom" checked> Bathroom</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-generate">Generate Layout</button>
+            </form>
+        </aside>
+        <main class="canvas-area">
+            <header class="canvas-header">
+                <h3>Generated 2D Vector Blueprint (Vastu Compliant)</h3>
+            </header>
+            <div class="canvas-wrapper">
+                <canvas id="blueprintCanvas" width="600" height="600"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <!-- Injecting modules via native JS ES6 Imports -->
+    <script type="module">
+        import { VastuEngine } from './vastuEngine.js';
+        import { CanvasRenderer } from './canvasRenderer.js';
+
+        // Simulated local database fetch
+        const rulesResponse = await fetch('./vastu_rules.json');
+        const vastuRules = await rulesResponse.json();
+
+        const form = document.getElementById('inputForm');
+        const canvas = document.getElementById('blueprintCanvas');
+        const renderer = new CanvasRenderer(canvas);
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const width = parseFloat(document.getElementById('width').value);
+            const length = parseFloat(document.getElementById('length').value);
+            const facing = document.getElementById('facing').value;
+            
+            const selectedRooms = Array.from(
+                document.querySelectorAll('.checkbox-group input:checked')
+            ).map(cb => cb.value);
+
+            // Trigger algorithmic core calculation
+            const layoutData = VastuEngine.generateLayout(width, length, facing, selectedRooms, vastuRules);
+            
+            // Draw vector layout
+            renderer.draw(layoutData);
+        });
+
+        // Initial Trigger on page load
+        form.dispatchEvent(new Event('submit'));
+    </script>
+</body>
+</html>
